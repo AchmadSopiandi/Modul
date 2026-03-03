@@ -15,6 +15,27 @@
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
+            <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navbarNav">
+            
+            <button
+              class="btn btn-outline-warning btn-sm me-2"
+              data-bs-toggle="modal"
+              data-bs-target="#wishlistModal"
+              onclick="tampilkanWishlist()"
+            >
+              ⭐ Wishlist (<span id="wishlist-count">0</span>)
+            </button>
+          
+            <button id="btn-theme" class="btn btn-outline-light btn-sm">
+              Mode Gelap
+            </button>
+          
+          </div>
+
+
         </div>
     </nav>
 
@@ -56,42 +77,65 @@
 
     <div class="container mt-5">
         <h3 class="mb-4">Daftar Sepatu</h3>
-        <div class="row">
-            <div class="col-md-4">
-                <div class="card mb-4">
-                    <img src="assets/NIKE_P_6000.jpg" class="card-img-top"/>
-                    <div class="card-body">
-                        <h5 class="card-title">Nike P-6000</h5>
-                        <p class="card-text">Harga: Rp 1.429.000</p>
-                        <p class="card-text">Stok: 10</p>
-                        <button class="btn btn-primary">Detail</button>
-                    </div>
+      
+        <div class="row" id="container-barang">
+      
+          <!-- Produk 1 -->
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <img src="assets/NIKE_P_6000.jpg" class="card-img-top" />
+      
+              <div class="card-body">
+                <h5 class="card-title">Nike P-6000</h5>
+                <p class="card-text harga-text">Harga: Rp 1.429.000</p>
+                <p class="card-text stok-text">Stok: 10</p>
+      
+                <div class="d-flex justify-content-between">
+                  <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
+                  <button class="btn btn-outline-danger btn-wishlist w-50">❤️ Wishlist</button>
                 </div>
+              </div>
             </div>
-            <div class="col-md-4">
-                <div class="card mb-4">
-                    <img src="assets/AIR_FORCE_1.jpg" class="card-img-top"/>
-                    <div class="card-body">
-                        <h5 class="card-title">Nike Air Force 1</h5>
-                        <p class="card-text">Harga: Rp 1.529.000</p>
-                        <p class="card-text">Stok: 7</p>
-                        <button class="btn btn-primary">Detail</button>
-                    </div>
+          </div>
+      
+          <!-- Produk 2 -->
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <img src="assets/AIR_FORCE_1.jpg" class="card-img-top" />
+      
+              <div class="card-body">
+                <h5 class="card-title">Nike Air Force 1</h5>
+                <p class="card-text harga-text">Harga: Rp 1.529.000</p>
+                <p class="card-text stok-text">Stok: 7</p>
+      
+                <div class="d-flex justify-content-between">
+                  <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
+                  <button class="btn btn-outline-danger btn-wishlist w-50">❤️ Wishlist</button>
                 </div>
+              </div>
             </div>
-            <div class="col-md-4">
-                <div class="card mb-4">
-                    <img src="assets/AIR_JORDAN_1_LOW.jpg" class="card-img-top"/>
-                    <div class="card-body">
-                        <h5 class="card-title">Nike Air Jordan 1 Low</h5>
-                        <p class="card-text">Harga: Rp 1.729.000</p>
-                        <p class="card-text">Stok: 10</p>
-                        <button class="btn btn-primary">Detail</button>
-                    </div>
+          </div>
+      
+          <!-- Produk 3 -->
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <img src="assets/AIR_JORDAN_1_LOW.jpg" class="card-img-top" />
+      
+              <div class="card-body">
+                <h5 class="card-title">Nike Air Jordan 1 Low</h5>
+                <p class="card-text harga-text">Harga: Rp 1.729.000</p>
+                <p class="card-text stok-text">Stok: 10</p>
+      
+                <div class="d-flex justify-content-between">
+                  <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
+                  <button class="btn btn-outline-danger btn-wishlist w-50">❤️ Wishlist</button>
                 </div>
+              </div>
             </div>
+          </div>
+      
         </div>
-    </div>
+      </div>
 
     <div class="container mt-5 mb-5">
         <h3 class="mb-4">Tambah Sepatu</h3>
@@ -124,9 +168,37 @@
         </div>
     </div>
     
+    <!-- Modal Wishlist -->
+<div class="modal fade" id="wishlistModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Daftar Wishlist Saya</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <ul class="list-group" id="daftar-wishlist"></ul>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Tutup
+        </button>
+        <button type="button" class="btn btn-danger" onclick="hapusWishlist()">
+          Kosongkan
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
     <footer class="bg-dark text-white text-center p-3">@ 2026 Sistem Manajemen Sepatu</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
-    
+    <script src="/script.js"></script>
 </body>
 </html>
