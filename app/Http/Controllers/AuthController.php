@@ -2,36 +2,76 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
     public function showLogin()
     {
-        // Cek jika sudah login, lempar ke index
-        if (session()->has('user')) return redirect()->route('home');
-        return view('login');
+        return view('auth.login');
+    }
+
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'confirmed', 'min:6'],
+            'role' => ['nullable', Rule::in(['admin', 'user'])],
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'role' => $validated['role'] ?? 'user',
+        ]);
+
+        Auth::login($user);
+
+        return $this->redirectByRole($user);
     }
 
     public function login(Request $request)
     {
-        $valid_user = "admin";
-        $valid_pass = "123";
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
 
-        if ($request->username == $valid_user && $request->password == $valid_pass)
-        {
-            // Set Session Laravel
-            session(['user' => $request->username]);
-            return redirect()->route('home');
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+
+            return $this->redirectByRole(Auth::user());
         }
 
-        // Jika gagal, kembalikan ke login dengan pesan error
-        return back()->with('error', 'Username atau Password salah!');
+        return back()
+            ->withErrors(['email' => 'Email atau password salah.'])
+            ->onlyInput('email');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-        session()->forget('user'); // Hapus session
-        return redirect()->route('home');
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
+    }
+
+    protected function redirectByRole(User $user)
+    {
+        return $user->isAdmin()
+            ? redirect()->route('admin.products.index')
+            : redirect()->route('home');
     }
 }

@@ -2,74 +2,159 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\category;
-use App\Models\product;
+use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-     $category = category::all();
-     $products = product::with('category')->get();
+        $products = Product::with(['categories', 'user'])->latest()->get();
 
-     return view('product', compact('products', 'category'));
+        return view('products.index', compact('products'));
+    }
+
+    public function userPage()
+    {
+        $products = Product::with(['categories', 'user'])->latest()->get();
+
+        return view('user', compact('products'));
+    }
+
+    public function adminIndex()
+    {
+        $this->ensureAdmin();
+
+        $products = Product::with(['categories', 'user'])->latest()->get();
+
+        return view('admin.products.index', compact('products'));
+    }
+
+    public function create()
+    {
+        $this->ensureAdmin();
+
+        $categories = Category::all()->sortBy('name')->values();
+
+        return view('admin.products.create', compact('categories'));
     }
 
     public function store(Request $request)
-{
-    $validateData = $request->validate([
-        'product_name' => 'required|string|max:255',
-        'category_id' => 'required|exists:categories,category_id',
-        'product_price' => 'required|numeric',
-        'product_stock' => 'required|integer'
-    ]);
-
-    Product::create($validateData);
-
-    return redirect()->route('products')->with('success', 'Produk berhasil ditambahkan!');
-}
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
     {
-        //
+        $this->ensureAdmin();
+
+        $validated = $this->validateProduct($request);
+        $imagePath = $this->storeImage($request);
+
+        $product = Product::create([
+            'user_id' => Auth::id(),
+            'name' => $validated['name'],
+            'price' => $validated['price'],
+            'stock' => $validated['stock'],
+            'image' => $imagePath,
+        ]);
+
+        $product->categories()->sync($validated['categories']);
+
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', 'Produk berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Product $product)
     {
-        //
+        $this->ensureAdmin();
+
+        $categories = Category::all()->sortBy('name')->values();
+
+        return view('admin.products.edit', compact('product', 'categories'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Product $product)
     {
-        //
+        $this->ensureAdmin();
+
+        $validated = $this->validateProduct($request);
+        $imagePath = $this->storeImage($request, $product);
+
+        $product->update([
+            'name' => $validated['name'],
+            'price' => $validated['price'],
+            'stock' => $validated['stock'],
+            'image' => $imagePath,
+        ]);
+
+        $product->categories()->sync($validated['categories']);
+
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', 'Produk berhasil diperbarui.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Product $product)
     {
-        //
+        $this->ensureAdmin();
+
+        $this->deleteImage($product->image);
+        $product->categories()->detach();
+        $product->delete();
+
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', 'Produk berhasil dihapus.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    protected function validateProduct(Request $request): array
     {
-        //
+        return $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'stock' => ['required', 'integer', 'min:0'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'categories' => ['required', 'array', 'min:1'],
+            'categories.*' => ['exists:categories,id'],
+        ]);
+    }
+
+    protected function storeImage(Request $request, ?Product $product = null): ?string
+    {
+        if (! $request->hasFile('image')) {
+            return $product?->image;
+        }
+
+        $directory = public_path('uploads/products');
+
+        if (! File::exists($directory)) {
+            File::makeDirectory($directory, 0755, true);
+        }
+
+        $this->deleteImage($product?->image);
+
+        $file = $request->file('image');
+        $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return 'uploads/products/' . $filename;
+    }
+
+    protected function deleteImage(?string $image): void
+    {
+        if (! $image) {
+            return;
+        }
+
+        $path = public_path($image);
+
+        if (File::exists($path)) {
+            File::delete($path);
+        }
+    }
+
+    protected function ensureAdmin(): void
+    {
+        abort_unless(Auth::check() && Auth::user()->isAdmin(), 403);
     }
 }

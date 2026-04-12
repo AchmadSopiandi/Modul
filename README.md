@@ -7,156 +7,60 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## Tentang Laravel
+## About Laravel
 
-Laravel adalah web application framework dengan sintaks ekspresif dan elegan. Kami percaya pengembangan harus menyenangkan dan kreatif. Laravel menyederhanakan tugas umum dalam proyek web seperti:
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Routing engine yang sederhana dan cepat](https://laravel.com/docs/routing).
-- [Container dependency injection yang powerful](https://laravel.com/docs/container).
-- Multiple back-end untuk [session](https://laravel.com/docs/session) dan [cache](https://laravel.com/docs/cache).
-- [Database ORM intuitif](https://laravel.com/docs/eloquent).
-- [Schema migrations database agnostic](https://laravel.com/docs/migrations).
-- [Background job processing yang robust](https://laravel.com/docs/queues).
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
 - [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-## Belajar Laravel
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-Laravel memiliki dokumentasi dan tutorial video paling lengkap. Coba juga [Laravel Bootcamp](https://bootcamp.laravel.com) atau [Laracasts](https://laracasts.com).
+## Learning Laravel
 
----
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-#  Project Sepatu - Toko Sepatu Online
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
-## Ikhtisar
-Aplikasi Laravel untuk mengelola toko sepatu online dengan fitur autentikasi, manajemen produk, kategori, dan tampilan responsif.
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Fitur Utama
-- Login & Registrasi pengguna
-- CRUD Produk (Tambah, Edit, Hapus, Lihat)
-- Kategori produk sepatu
-- Desain responsif Bootstrap 5
-- Dashboard produk admin
-- Galeri gambar produk (Nike, Jordan, dll)
+## Laravel Sponsors
 
-## Tech Stack
-```
-Backend: Laravel 11.x, PHP 8.2+
-Database: MySQL
-Frontend: Blade, Bootstrap 5, Tailwind CSS
-Assets: Custom CSS/JS, Gambar produk
-```
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-## Instalasi & Setup
+### Premium Partners
 
-### Prasyarat
-```
-- PHP 8.2+ & Composer
-- Node.js & NPM  
-- MySQL / XAMPP
-- Git
+- **[Vehikl](https://vehikl.com/)**
+- **[Tighten Co.](https://tighten.co)**
+- **[WebReinvent](https://webreinvent.com/)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
+- **[Cyber-Duck](https://cyber-duck.co.uk)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Jump24](https://jump24.co.uk)**
+- **[Redberry](https://redberry.international/laravel/)**
+- **[Active Logic](https://activelogic.com)**
+- **[byte5](https://byte5.de)**
+- **[OP.GG](https://op.gg)**
 
+## Contributing
 
-### Langkah Instalasi
-bash
-# 1. Clone project
-git clone <repo-url> project-sepatu
-cd project-sepatu
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-# 2. Setup environment
-cp .env.example .env
-php artisan key:generate
+## Code of Conduct
 
-# 3. Konfigurasi .env (Database)
-DB_DATABASE=sepatu_db
-DB_USERNAME=root
-DB_PASSWORD=
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-# 4. Install dependencies
-composer install
-npm install
+## Security Vulnerabilities
 
-# 5. Migrasi & Seed
-php artisan migrate
-php artisan db:seed
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-# 6. Build assets
-npm run dev
+## License
 
-# 7. Jalankan server
-php artisan serve
-```
-
-### Akses Aplikasi
-```
-Halaman Utama: http://localhost:8000
-Login: http://localhost:8000/login  
-Produk: http://localhost:8000/products
-
-**Kredensial Default:**
-
-Email: admin@example.com
-Password: password
-
-## Struktur Folder
-```
-app/
-├── Controllers/
-│   ├── ProductController.php  # Kelola produk
-│   └── AuthController.php     # Login/Register
-├── Models/
-│   ├── Product.php           # Model Produk  
-│   └── Category.php          # Model Kategori
-
-resources/views/
-├── index.blade.php          # Beranda
-├── product.blade.php        # Daftar produk
-└── login.blade.php          # Halaman login
-
-public/
-├── css/style.css            # Styling custom
-└── assets/                  # Gambar sepatu (Nike Air Force, Jordan, dll)
-
-database/
-├── migrations/              # Tabel products, categories
-└── seeders/                 # Data dummy
-```
-
-## Routes Tersedia
-| Method | URL | Deskripsi |
-|--------|-----|-----------|
-| GET | `/` | Halaman Utama |
-| GET | `/products` | Daftar Produk |
-| GET/POST | `/login` | Login User |
-
-## Perintah Development
-```bash
-php artisan migrate:fresh --seed     # Reset + Seed DB
-php artisan tinker                   # Console Laravel
-npm run dev                          # Hot reload assets
-php artisan config:clear             # Clear cache
-php artisan route:list               # Lihat routes
-```
-
-## 🔧 Troubleshooting
-```
-Migrasi gagal → Cek koneksi DB di .env
-Gambar tidak muncul → npm run build
-404 Assets → php artisan storage:link
-Login error → php artisan cache:clear
-Styling rusak → Cek public/css/style.css
-```
-
-## Kustomisasi
-1. **Tambah Produk Baru**: Edit `ProductController`
-2. **Gambar Sepatu**: Upload ke `public/assets/`
-3. **Desain**: Modifikasi `resources/views/product.blade.php`
-4. **CSS**: Edit `public/css/style.css`
-
-## Kontribusi
-```
-1. Fork repository ini
-2. Buat branch `git checkout -b feature/xyz`
-3. Commit: `git commit -m "Add: fitur xyz"`
-4. Push: `git push origin feature/xyz`
-5. Buat Pull Request
-```
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
